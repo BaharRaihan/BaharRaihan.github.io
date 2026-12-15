@@ -23,7 +23,7 @@ window.SITE = {
 
   name: "Bahar Uddin Raihan",
   tagline: "Graduated with a Master's by writing with a pen in his mouth",
-  roles: "Project Officer · Content creator",
+  roles: "Project\u00a0Officer · Content\u00a0Creator · App\u00a0Developer · Motivational\u00a0Speaker · AI\u00a0Expert · Businessman",
   headline: "Your circumstances do not decide your story. You do.",
   intro: "Real life, honest words and small steps forward, shared so that someone who feels stuck today can find the courage to begin again.",
   photo: "photo.jpg",
