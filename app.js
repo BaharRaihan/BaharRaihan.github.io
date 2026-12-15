@@ -13,7 +13,7 @@
   const tag = (x) => (x.sample ? `<span class="sample">Sample</span>` : "");
 
   const isCV = document.body.dataset.page === "cv";
-  document.title = isCV ? "CV | " + S.name : S.name + " | " + S.brand.appName;
+  document.title = isCV ? "CV | " + S.name : S.brand.appName + " | " + S.name;
 
   if ("serviceWorker" in navigator && location.protocol.startsWith("http") && !demo) navigator.serviceWorker.register("sw.js");
   if (isCV) return renderCV();

@@ -190,15 +190,65 @@ window.SITE = {
     description: "I am based at Bhasan Char. I earn my living from my salary. Earlier work: In May 2023 I received my appointment letter at the ICT Tower from the State Minister for ICT and joined the EDGE project at the Centre for Project Management and Information Systems (PMIS), University of Dhaka, as Training Coordinator. To pay for my studies I did part-time work and ran a small online business. I run the YouTube channel “Bahar Rayhan” and am building the website “Kemone Jabo dot com” with a friend."
   },
 
+  // ---- CV (cv.html). Written for application-tracking systems used by international NGOs and UN agencies.
+  // Keep it true: add a skill or keyword only if you have really done that work.
+  cv: {
+    headline: "Project Officer | Complaint and Feedback Mechanism | Community Engagement | Disability Inclusion | Training and Facilitation",
+    summary: "Development and humanitarian professional serving as Project Officer in BRAC's Humanitarian Crisis Management Programme, working on the Complaint and Feedback Mechanism (CFM). Experience in community mobilisation, youth leadership development, Training of Trainers (ToT), disability rights advocacy, stakeholder engagement, project documentation and HR operations. M.A. in History from the University of Chittagong. A professional with a physical disability, committed to contributing effectively and promoting inclusion in the workplace.",
+    competencies: [
+      "Humanitarian response and development programmes",
+      "Complaint and Feedback Mechanism (CFM)",
+      "Community mobilisation and engagement",
+      "Social and behaviour change communication",
+      "Disability inclusion and rights of persons with disabilities",
+      "Gender equality and social inclusion",
+      "Child protection and child rights awareness",
+      "Stakeholder engagement, coordination and advocacy",
+      "Capacity building, training and facilitation (ToT)",
+      "Inclusive project implementation",
+      "Data collection, monitoring and reporting",
+      "Donor and project documentation",
+      "Human resource management, recruitment and policy development"
+    ],
+    volunteering: [
+      { title: "Coordinator | Smile for Children project", points: [
+        "Led a community initiative to improve access to education and well-being support for underprivileged children.",
+        "Designed and implemented awareness campaigns on children's rights, gender sensitivity and inclusive education.",
+        "Coordinated volunteers and local stakeholders to support equitable participation of girls and marginalised groups.",
+        "Organised capacity-building sessions for volunteers on child protection, diversity and inclusion."
+      ]},
+      { title: "Advocate | Accessible mobile SIM registration for persons without fingerprints", points: [
+        "Advocated for the right of persons with disabilities to access mobile communication services in Bangladesh.",
+        "Highlighted biometric registration barriers, covered in a major feature in The Daily Prothom Alo (June 2021).",
+        "Raised awareness of the need for inclusive SIM registration, prompting discussion with regulators including BTRC."
+      ]}
+    ],
+    technical: "Microsoft Office, Adobe Photoshop, Adobe Illustrator, PIHR (HR management software), graphic design and multimedia"
+  },
+
   experience: [
-    { title: "Project Officer", org: "BRAC, Humanitarian Crisis Management Programme", period: "June 2026 – present", text: "Working as a Project Officer at Bhasan Char." },
-    { title: "Executive Operation Head and HR Manager", org: "Kloud Project Limited, Chattogram", period: "2024 – May 2026", text: "Implemented and managed PIHR software and staff data. Formulated over 50 organisational policies and managed recruitment, selection and training. Made weekly branch visits to train staff and monitor daily operations, and kept liaison with government and private agencies." },
+    { title: "Project Officer", org: "BRAC, Humanitarian Crisis Management Programme", period: "June 2026 – present", points: [
+      "Working on the Complaint and Feedback Mechanism (CFM) of the Humanitarian Crisis Management Programme.",
+      "Based at Bhasan Char."
+    ], text: "Working as a Project Officer at Bhasan Char." },
+    { title: "Executive Operation Head and HR Manager", org: "Kloud Project Limited, Chattogram", period: "2024 – May 2026", points: [
+      "Implemented and managed PIHR software, importing and maintaining staff data to streamline HR operations.",
+      "Formulated over 50 organisational policies.",
+      "Managed full-cycle recruitment, selection and training to support staff retention and development.",
+      "Conducted weekly branch visits to train staff and monitor daily operations and workflow.",
+      "Maintained liaison with government and private agencies to build partnerships."
+    ], text: "Implemented and managed PIHR software and staff data. Formulated over 50 organisational policies and managed recruitment, selection and training. Made weekly branch visits to train staff and monitor daily operations, and kept liaison with government and private agencies." },
     { title: "Training Coordinator, EDGE project", org: "Centre for Project Management and Information Systems (PMIS), University of Dhaka", period: "2023 – 2024 (about eight months)", text: "Appointed in May 2023 under the ICT Division's Enhancing Digital Government and Economy (EDGE) project." },
-    { title: "Training Facilitator", org: "British Council Bangladesh & The Hunger Project Bangladesh", period: "2017 – 2021", text: "Ran community-based youth leadership trainings for university students, promoted gender equality and social inclusion at village level, facilitated Training of Trainers (ToT) programmes, and prepared project documentation for donors and teams." }
+    { title: "Training Facilitator", org: "British Council Bangladesh & The Hunger Project Bangladesh", period: "2017 – 2021", points: [
+      "Conducted community-based youth leadership training for university students on social responsibility and civic participation.",
+      "Promoted gender equality, diversity and social inclusion among youth and marginalised groups at village level.",
+      "Facilitated Training of Trainers (ToT) programmes to build local leadership and monitored progress.",
+      "Managed stakeholder engagement and prepared project documentation for donors and teams."
+    ], text: "Ran community-based youth leadership trainings for university students, promoted gender equality and social inclusion at village level, facilitated Training of Trainers (ToT) programmes, and prepared project documentation for donors and teams." }
   ],
 
   education: [
-    { title: "M.A. in History", place: "University of Chittagong", year: "2021", note: "CGPA 3.13 out of 4; I wrote several exams myself with a pen held in my mouth" },
+    { title: "M.A. in History", place: "University of Chittagong", year: "2021", cgpa: "3.13 out of 4", note: "CGPA 3.13 out of 4; I wrote several exams myself with a pen held in my mouth" },
     { title: "B.A. (Honours) in History", place: "University of Chittagong", year: "2020", note: "" },
     { title: "HSC, Arts & Humanities", place: "Chakaria College", year: "2016", note: "" },
     { title: "SSC, Business Studies", place: "Chakaria Govt. High School", year: "2014", note: "" }
@@ -229,6 +279,21 @@ window.SITE = {
   advocacy: [
     { title: "Mobile SIM registration for people without fingerprints", text: "I advocated for the rights of persons with disabilities to access mobile communication services in Bangladesh. The biometric registration problem for people without fingerprints received national attention in a major feature in The Daily Prothom Alo (June 2021) and prompted discussion with regulators such as the BTRC." },
     { title: "“Smile for Children” project", text: "As coordinator I led a community initiative to improve access to education and well-being support for underprivileged children, ran awareness campaigns on children's rights and inclusive education, and trained volunteers on child protection and inclusion." }
+  ],
+
+  // Topics people can invite you to speak about. Change these to your own words.
+  speaking: [
+    { title: "Starting again after a life-changing loss", text: "How to keep going when life changes in a single day." },
+    { title: "Education against the odds", text: "Studying up to a Master’s degree while writing with a pen held in the mouth." },
+    { title: "Disability, dignity and inclusion", text: "Seeing the person first, at school, at work and in society." },
+    { title: "Youth leadership and community action", text: "Lessons from leadership training and social action projects." }
+  ],
+
+  // Your writing, like a social media post. Newest first. \n makes a new line.
+  //   { date: "12 Dec 2026", place: "Bhasan Char", text: "...", image: "images/post1.jpg", link: "https://facebook.com/..." },
+  posts: [
+    { date: "Sample date", place: "Sample place", text: "This is where your own post will appear, just as you would write it on Facebook.", sample: true },
+    { date: "Sample date", text: "A second sample. Remove these two lines when you add your first real post.", sample: true }
   ],
 
   updates: [
