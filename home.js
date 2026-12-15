@@ -52,6 +52,7 @@
     <div class="cta"><a class="btn" href="#story">Read my story</a><a class="btn ghost" href="#speaking">Invite me to speak</a></div>
   </div>
   <div class="visual">
+    ${heroes.length > 1 ? `<div class="back b1" aria-hidden="true"></div>` : ""}${heroes.length > 2 ? `<div class="back b2" aria-hidden="true"></div>` : ""}
     <div class="frame" id="heroPhoto">${heroes.map((h) => `<div class="slide" role="img" aria-label="${esc(S.name)}" style="background-image:url('${esc(h.src)}');${h.pos ? `background-position:${esc(h.pos)}` : ""}"></div>`).join("")}</div>
     ${heroes.length > 1 ? `<div class="hdots" id="hdots"></div>` : ""}
   </div>
@@ -161,12 +162,13 @@ ${pics.length ? `<section class="s" id="moments"><div class="wrap">
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   // ---- sliding pictures and quotes
-  function rotator(els, dotsEl, ms, label) {
+  function rotator(els, dotsEl, ms, label, onShow) {
     let i = 0, t;
     const show = (n) => {
       i = (n + els.length) % els.length;
       els.forEach((e, k) => e.classList.toggle("on", k === i));
       if (dotsEl) [...dotsEl.children].forEach((d, k) => d.classList.toggle("on", k === i));
+      if (onShow) onShow(i);
     };
     const restart = () => { clearInterval(t); if (els.length > 1 && !reduce) t = setInterval(() => { if (!document.hidden) show(i + 1); }, ms); };
     if (dotsEl) {
@@ -176,7 +178,12 @@ ${pics.length ? `<section class="s" id="moments"><div class="wrap">
     show(0); restart();
     return (d) => { show(i + d); restart(); };
   }
-  rotator([...document.querySelectorAll("#heroPhoto .slide")], $("hdots"), 6000, "Picture");
+  const backs = [...document.querySelectorAll(".visual .back")];
+  rotator([...document.querySelectorAll("#heroPhoto .slide")], $("hdots"), 6000, "Picture", (i) => backs.forEach((el, k) => {
+    const h = heroes[(i + k + 1) % heroes.length];
+    el.style.backgroundImage = `url("${h.src}")`;
+    el.style.backgroundPosition = h.pos || "";
+  }));
   if (quotes.length) {
     const move = rotator([...document.querySelectorAll("#qf .item")], null, 8000, "Quote");
     $("qp").onclick = () => move(-1);
