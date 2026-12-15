@@ -1,4 +1,4 @@
-const CACHE = "mystory-v16";
+const CACHE = "mystory-v17";
 const FILES = ["index.html", "cv.html", "style.css", "app.js", "cv.css", "cv.js", "home.css", "home.js", "images/1.jpg", "content.js", "icon.svg", "icon-192.png", "icon-512.png", "privacy.html", "photo.jpg", "icons.js", "og-image.png", "manifest.webmanifest"];
 
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));

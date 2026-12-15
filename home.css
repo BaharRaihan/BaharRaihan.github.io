@@ -50,20 +50,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .hero blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.2vw,27px);line-height:1.4;border-left:3px solid var(--clay);padding-left:20px;margin-bottom:18px}
 .hero .intro{color:var(--mut);max-width:52ch}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-/* photo card deck: the current picture on top, the next two peeking from behind */
-.visual{position:relative;isolation:isolate;padding:16px 12px 0}
-.frame,.back{aspect-ratio:4/3;border:11px solid #fff;border-radius:6px;box-shadow:0 16px 38px rgba(30,40,35,.18)}
-.frame{position:relative;overflow:hidden;background:var(--sand);transform:rotate(-1deg)}
-.back{position:absolute;left:12px;right:12px;top:16px;z-index:-1;background:var(--sand) center 30%/cover no-repeat}
-.back.b1{transform:rotate(5deg)}
-.back.b2{transform:rotate(-6deg);z-index:-2}
-.slide{position:absolute;inset:0;background:center 30%/cover no-repeat;opacity:0;transition:opacity 1.6s ease}
-.slide.on{opacity:1;animation:zoom 12s ease-out forwards}
-@keyframes zoom{to{transform:scale(1.07)}}
+/* photo card deck: the front card flies away, the next comes forward, the pile gets thinner, then all return */
+.hero{overflow:hidden;overflow:clip}
+.visual{position:relative;isolation:isolate;padding:30px 14px 0}
+.deck{position:relative;aspect-ratio:4/3;cursor:pointer;touch-action:pan-y}
+.pcard{position:absolute;inset:0;border:11px solid #fff;border-radius:6px;box-shadow:0 10px 28px rgba(30,40,35,.18);background:var(--sand) center 30%/cover no-repeat;transition:transform .85s cubic-bezier(.3,.7,.2,1),opacity .7s ease;will-change:transform}
 .hdots{display:flex;gap:8px;justify-content:center;margin-top:36px}
 .hdots button,.dots button{width:8px;height:8px;border-radius:99px;border:0;background:#cfc6b4;cursor:pointer;transition:.3s}
 .hdots button.on,.dots button.on{background:var(--clay);width:26px}
-@media(max-width:860px){.hero{padding-top:92px}.hero>.wrap:first-child{grid-template-columns:1fr}.visual{order:-1;width:min(100%,520px);margin:auto}.frame,.back{border-width:8px}}
+@media(max-width:860px){.hero{padding-top:92px}.hero>.wrap:first-child{grid-template-columns:1fr}.visual{order:-1;width:min(100%,520px);margin:auto}.pcard{border-width:8px}}
 /* paths */
 .paths{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:52px}
 .path{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px;text-decoration:none;transition:.3s}

@@ -52,8 +52,7 @@
     <div class="cta"><a class="btn" href="#story">Read my story</a><a class="btn ghost" href="#speaking">Invite me to speak</a></div>
   </div>
   <div class="visual">
-    ${heroes.length > 1 ? `<div class="back b1" aria-hidden="true"></div>` : ""}${heroes.length > 2 ? `<div class="back b2" aria-hidden="true"></div>` : ""}
-    <div class="frame" id="heroPhoto">${heroes.map((h) => `<div class="slide" role="img" aria-label="${esc(S.name)}" style="background-image:url('${esc(h.src)}');${h.pos ? `background-position:${esc(h.pos)}` : ""}"></div>`).join("")}</div>
+    <div class="deck" id="heroPhoto">${heroes.map((h) => `<div class="pcard" role="img" aria-label="${esc(S.name)}" style="background-image:url('${esc(h.src)}');${h.pos ? `background-position:${esc(h.pos)}` : ""}"></div>`).join("")}</div>
     ${heroes.length > 1 ? `<div class="hdots" id="hdots"></div>` : ""}
   </div>
 </div>
@@ -178,12 +177,39 @@ ${pics.length ? `<section class="s" id="moments"><div class="wrap">
     show(0); restart();
     return (d) => { show(i + d); restart(); };
   }
-  const backs = [...document.querySelectorAll(".visual .back")];
-  rotator([...document.querySelectorAll("#heroPhoto .slide")], $("hdots"), 6000, "Picture", (i) => backs.forEach((el, k) => {
-    const h = heroes[(i + k + 1) % heroes.length];
-    el.style.backgroundImage = `url("${h.src}")`;
-    el.style.backgroundPosition = h.pos || "";
-  }));
+  // ---- photo deck: the front card leaves to one side, the pile behind gets smaller, then every card comes back
+  (function deck() {
+    const box = $("heroPhoto"), dots = $("hdots"), cards = [...box.children], n = cards.length;
+    const away = ["translate(-125%,4%) rotate(-18deg)", "translate(125%,4%) rotate(18deg)", "translate(6%,-130%) rotate(10deg)"];
+    let i = 0, timer;
+    const show = (next) => {
+      const to = (next + n) % n, back = to < i;
+      i = to;
+      cards.forEach((c, k) => {
+        const d = k - i; // how far down the pile this card is; below zero means it has left
+        c.style.transitionDelay = back && !reduce ? `${Math.max(0, n - 1 - k) * 90}ms` : "0ms";
+        c.style.zIndex = d < 0 ? n + 1 : n - d;
+        c.style.opacity = d < 0 ? 0 : 1;
+        const tilt = d === 0 ? -1 : (k % 2 ? 1 : -1) * (2.5 + d * 0.7);
+        c.style.transform = d < 0 ? away[k % away.length] : `translateY(${-d * 4}px) rotate(${tilt}deg)`;
+        c.setAttribute("aria-hidden", d !== 0);
+      });
+      if (dots) [...dots.children].forEach((x, k) => x.classList.toggle("on", k === i));
+    };
+    const restart = () => { clearInterval(timer); if (n > 1 && !reduce) timer = setInterval(() => { if (!document.hidden) show(i + 1); }, 4500); };
+    if (dots) {
+      dots.innerHTML = cards.map((_, k) => `<button type="button" aria-label="Picture ${k + 1}"></button>`).join("");
+      dots.onclick = (e) => { const k = [...dots.children].indexOf(e.target.closest("button")); if (k >= 0) { show(k); restart(); } };
+    }
+    // tap or swipe the picture to move on yourself
+    let x0 = null;
+    box.addEventListener("pointerdown", (e) => (x0 = e.clientX));
+    box.addEventListener("pointerup", (e) => {
+      if (x0 === null) return;
+      show(e.clientX - x0 > 60 ? i - 1 : i + 1); x0 = null; restart();
+    });
+    show(0); restart();
+  })();
   if (quotes.length) {
     const move = rotator([...document.querySelectorAll("#qf .item")], null, 8000, "Quote");
     $("qp").onclick = () => move(-1);
