@@ -126,8 +126,16 @@ ${groups.length ? `<section class="s" id="media"><div class="wrap">
 </div></section>
 
 ${pics.length ? `<section class="s" id="moments"><div class="wrap">
-  ${head("Moments", "Photos from the journey.", "")}
-  <div class="masonry" id="gg">${pics.map((p) => `<button type="button" data-src="${esc(p.src)}" data-cap="${esc(p.caption || "")}"><img loading="lazy" src="${esc(p.src)}" alt="${esc(p.caption || "")}"></button>`).join("")}</div>
+  ${head("Moments", "Photos from the journey.", esc(S.momentsText || ""))}
+  <div class="mchips" id="mchips"></div>
+  <div class="stage rv" id="stage" tabindex="0" aria-roledescription="slideshow" aria-label="Photos from the journey">
+    <div class="mslides" id="mslides"></div>
+    <div class="mcap" aria-live="polite"><span id="mcat"></span><b id="mtext"></b><em id="mnum"></em></div>
+    <button type="button" class="marrow prev" aria-label="Previous photo">‹</button>
+    <button type="button" class="marrow next" aria-label="Next photo">›</button>
+    <i class="mbar" id="mbar"></i>
+  </div>
+  <div class="mstrip" id="mstrip"></div>
 </div></section>` : ""}
 
 <section class="s" id="support" style="padding-top:20px"><div class="wrap">
@@ -268,14 +276,62 @@ ${pics.length ? `<section class="s" id="moments"><div class="wrap">
   };
   $("propose").onclick = () => { $("reqType").value = "Social project proposal"; };
 
-  // ---- photo viewer
+  // ---- moments: a cinema-style stage with a filmstrip; the progress line moves on to the next photo
   if (pics.length) {
+    const stage = $("stage"), slides = $("mslides"), strip = $("mstrip"), bar = $("mbar"), chips = $("mchips");
     const dlg = document.createElement("dialog");
     dlg.className = "lb";
     dlg.innerHTML = `<form method="dialog"><button class="x" aria-label="Close">✕</button></form><img alt=""><p></p>`;
     document.body.appendChild(dlg);
     dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
-    $("gg").addEventListener("click", (e) => { const b = e.target.closest("button[data-src]"); if (!b) return; dlg.querySelector("img").src = b.dataset.src; dlg.querySelector("img").alt = b.dataset.cap; dlg.querySelector("p").textContent = b.dataset.cap; dlg.showModal(); });
+    let list = pics, i = 0;
+    const show = (next) => {
+      const prev = i, n = list.length;
+      i = (next + n) % n;
+      [...slides.children].forEach((s, k) => { s.classList.toggle("on", k === i); s.classList.toggle("was", k === prev && k !== i); });
+      [...strip.children].forEach((t, k) => t.classList.toggle("on", k === i));
+      const p = list[i], t = strip.children[i];
+      $("mcat").textContent = p.category || "";
+      $("mtext").textContent = p.caption || "";
+      $("mnum").textContent = `${i + 1} / ${n}`;
+      strip.scrollTo({ left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+      bar.classList.remove("run"); void bar.offsetWidth; if (n > 1) bar.classList.add("run");
+    };
+    const load = (cat) => {
+      list = cat ? pics.filter((p) => p.category === cat) : pics;
+      slides.innerHTML = list.map((p) => `<div class="mslide"><i style="background-image:url('${esc(p.thumb || p.src)}')"></i><img loading="lazy" src="${esc(p.src)}" alt="${esc(p.caption || "")}"></div>`).join("");
+      strip.innerHTML = list.map((p, k) => `<button type="button" aria-label="Photo ${k + 1}"><img loading="lazy" src="${esc(p.thumb || p.src)}" alt=""></button>`).join("");
+      i = 0; show(0);
+    };
+    const cats = [...new Set(pics.map((p) => p.category).filter(Boolean))];
+    if (cats.length > 1) {
+      chips.innerHTML = ["All", ...cats].map((c, k) => `<button type="button" class="${k ? "" : "on"}">${esc(c)}</button>`).join("");
+      chips.onclick = (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        [...chips.children].forEach((x) => x.classList.toggle("on", x === b));
+        load(b === chips.firstElementChild ? "" : b.textContent);
+      };
+    }
+    strip.onclick = (e) => { const k = [...strip.children].indexOf(e.target.closest("button")); if (k >= 0) show(k); };
+    bar.addEventListener("animationend", () => show(i + 1));
+    let x0 = null;
+    stage.addEventListener("pointerdown", (e) => { x0 = e.target.closest("button") ? null : e.clientX; });
+    stage.addEventListener("pointerup", (e) => {
+      if (x0 === null) return;
+      const d = e.clientX - x0; x0 = null;
+      if (Math.abs(d) > 50) return show(d < 0 ? i + 1 : i - 1);
+      const p = list[i];
+      dlg.querySelector("img").src = p.src; dlg.querySelector("img").alt = p.caption || "";
+      dlg.querySelector("p").textContent = p.caption || "";
+      dlg.showModal();
+    });
+    stage.querySelector(".prev").onclick = () => show(i - 1);
+    stage.querySelector(".next").onclick = () => show(i + 1);
+    stage.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(i - 1); if (e.key === "ArrowRight") show(i + 1); });
+    // play only while the visitor can see it
+    if (window.IntersectionObserver) new IntersectionObserver(([x]) => stage.classList.toggle("off", !x.isIntersecting), { threshold: 0.3 }).observe(stage);
+    load("");
   }
 
   // ---- support (quiet)

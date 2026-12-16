@@ -169,6 +169,8 @@ window.SITE = {
   ],
 
   // Photos: leadership work, social work, workplace, travel, press clippings. Put files in the "images" folder.
+  // Line shown under the "Moments" title.
+  momentsText: "Training rooms, teamwork and young people finding their voice: real moments from my journey so far.",
   gallery: [
     { src: "images/leadership-1.jpg", thumb: "images/leadership-1-thumb.jpg", caption: "Youth leadership training, 2016–2022", category: "Leadership" },
     { src: "images/leadership-2.jpg", thumb: "images/leadership-2-thumb.jpg", caption: "Youth leadership training, 2016–2022", category: "Leadership" },

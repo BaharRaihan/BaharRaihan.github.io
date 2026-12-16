@@ -165,11 +165,42 @@ iframe.player{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
 .sub{font-size:26px;margin:46px 0 18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
 .chips span{background:var(--sand);border-radius:99px;padding:6px 15px;font-size:14px}
-/* moments */
-.masonry{columns:3 260px;column-gap:14px}
-.masonry button{display:block;width:100%;border:0;padding:0;background:none;margin-bottom:14px;cursor:zoom-in;border-radius:14px;overflow:hidden;break-inside:avoid}
-.masonry img{display:block;width:100%;transition:transform .6s}
-.masonry button:hover img{transform:scale(1.06)}
+/* moments: cinema stage and filmstrip */
+.mchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.mchips button{border:1px solid var(--green);background:none;color:var(--green);border-radius:99px;padding:8px 18px;font:inherit;font-size:14px;cursor:pointer}
+.mchips button.on{background:var(--green);color:#fff}
+.stage{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#10201a;box-shadow:0 30px 70px rgba(20,40,30,.25);cursor:zoom-in;touch-action:pan-y}
+.mslides,.mslide{position:absolute;inset:0}
+.mslide{visibility:hidden;clip-path:inset(0 0 0 100%)}
+.mslide.was{visibility:visible;clip-path:inset(0);z-index:1}
+.mslide.on{visibility:visible;clip-path:inset(0);z-index:2;transition:clip-path 1.1s cubic-bezier(.75,0,.2,1)}
+.mslide i{position:absolute;inset:-40px;background:center/cover;filter:blur(30px) brightness(.55)}
+.mslide img{position:relative;display:block;width:100%;height:100%;object-fit:contain}
+.mslide.on img,.mslide.was img{animation:drift 9s ease-out both}
+@keyframes drift{from{transform:scale(1.1)}to{transform:scale(1)}}
+.mcap{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:60px 26px 22px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;pointer-events:none}
+.mcap span{width:100%;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#f0c36d}
+.mcap b{font:500 22px Fraunces,serif;flex:1}
+.mcap em{font-style:normal;font-size:13px;opacity:.8}
+.marrow{position:absolute;top:50%;z-index:4;width:46px;height:46px;margin-top:-23px;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:#16231f;font-size:28px;line-height:1;cursor:pointer}
+.marrow.prev{left:16px}.marrow.next{right:16px}
+.mbar{position:absolute;left:0;bottom:0;z-index:4;height:4px;width:100%;background:#f0c36d;transform-origin:left;transform:scaleX(0)}
+.mbar.run{animation:fill 5s linear forwards}
+.stage.off .mbar,.stage:focus-visible .mbar{animation-play-state:paused}
+@media(hover:hover){.stage:hover .mbar{animation-play-state:paused}}
+@keyframes fill{to{transform:scaleX(1)}}
+.mstrip{position:relative;display:flex;gap:10px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:thin}
+.mstrip button{flex:0 0 104px;height:74px;padding:0;border:3px solid transparent;border-radius:12px;overflow:hidden;background:none;cursor:pointer;opacity:.55;transition:opacity .3s,border-color .3s,transform .3s}
+.mstrip button.on{opacity:1;border-color:var(--green);transform:translateY(-4px)}
+.mstrip img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:640px){.stage{aspect-ratio:4/3;border-radius:16px}.marrow{width:36px;height:36px;margin-top:-18px;font-size:22px}.marrow.prev{left:8px}.marrow.next{right:8px}.mcap{padding:40px 14px 14px}.mcap b{font-size:16px}.mstrip button{flex-basis:76px;height:56px}}
+/* moments: curved leaf corners with a gold line */
+.stage{width:calc(100% - 22px);margin:11px auto 0;border:6px solid #fff;border-radius:90px 10px 90px 10px;outline:3px solid #c8942f;outline-offset:8px}
+.mcap{padding-left:46px}
+.mstrip{gap:14px;padding:26px 2px 10px}
+.mstrip button{border:3px solid #fff;border-radius:30px 5px 30px 5px;box-shadow:0 6px 14px rgba(30,40,35,.2);opacity:.7}
+.mstrip button.on{border-color:#c8942f;opacity:1}
+@media(max-width:640px){.stage{width:calc(100% - 14px);margin-top:7px;border-width:4px;border-radius:48px 8px 48px 8px;outline-width:2px;outline-offset:5px}.mcap{padding-left:30px}.mstrip{gap:10px}.mstrip button{border-radius:22px 4px 22px 4px}}
 /* support + connect */
 .give{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media(max-width:700px){.give{grid-template-columns:1fr}}
